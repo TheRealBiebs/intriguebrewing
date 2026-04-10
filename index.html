@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intrigue Brewing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #1e1b14;
+      --gold: #8a7828;
+      --gold-light: #b09a38;
+      --white: #ffffff;
+      --off-white: #f7f5f0;
+      --rule: #d8d0c0;
+      --muted: #6b6254;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--black);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding: 56px 24px 48px;
+      background-color: var(--white);
+      border-bottom: 2px solid var(--black);
+    }
+
+    header img {
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 16px 24px;
+      background-color: var(--black);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── Sections ── */
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 70px 28px;
+    }
+
+    section + section {
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--black);
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    p {
+      color: #3a3428;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    /* ── Pairing section ── */
+    .pairing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .pairing-card {
+      background-color: var(--off-white);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--gold);
+      padding: 24px 20px;
+    }
+
+    .pairing-card h3 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .pairing-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── Pairing guide steps ── */
+    .steps {
+      counter-reset: step;
+      margin-top: 32px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      counter-increment: step;
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      margin-top: 2px;
+    }
+
+    .step-num::before {
+      content: counter(step);
+    }
+
+    .step-body h3 {
+      color: var(--black);
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* ── Links section ── */
+    .links-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .links-list li {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .links-list li:last-child {
+      border-bottom: none;
+    }
+
+    .links-list a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--gold);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .links-list a:hover {
+      color: var(--gold);
+    }
+
+    .links-list .link-desc {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 5px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 36px 24px;
+      background-color: var(--black);
+      color: #8a8070;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+    }
+
+    footer span {
+      color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.webp" alt="Intrigue Brewing Co. — Sip Savor Solve Mystery, Est. 2015" />
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#pairings">Pairings</a>
+    <a href="#guide">Pairing Guide</a>
+    <a href="#links">Links</a>
+  </nav>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Every great mystery deserves a great beer. Intrigue Brewing was founded in 2015 with a singular obsession: curating Seattle beers that complement the tension, suspense, and triumph of murder mystery party games.
+    </p>
+    <p>
+      We don't brew — we recommend. The Pacific Northwest has no shortage of exceptional craft beer, and we know exactly which ones set the mood. Whether you're the unsuspecting guest, the cunning detective, or, perhaps, the culprit, the right Seattle pour will keep everyone at the table a little longer.
+    </p>
+  </section>
+
+  <!-- Pairings -->
+  <section id="pairings">
+    <h2>Seattle Beer &amp; Mystery Pairings</h2>
+    <p>
+      Different mystery narratives call for different flavor profiles. Here are our recommended Seattle brews and the mysteries they match best.
+    </p>
+
+    <div class="pairing-grid">
+      <div class="pairing-card">
+        <h3>Rainier Beer</h3>
+        <p>A Pacific Northwest icon. Approachable and unpretentious — perfect for casual parlor mysteries where the stakes are high but the vibe stays friendly.</p>
+      </div>
+      <div class="pairing-card">
+        <h3>Dirty Couch Brewery</h3>
+        <p>Neighborhood character in every pint. Best paired with gritty urban whodunits where the suspects are colorful and nobody's alibi holds up.</p>
+      </div>
+      <div class="pairing-card">
+        <h3>Flying Bike Coop Brewery</h3>
+        <p>Cooperative, community-owned, and full of surprises — like a mystery where everyone has a motive and the truth is decided together.</p>
+      </div>
+      <div class="pairing-card">
+        <h3>Stoup Brewing</h3>
+        <p>Consistently excellent, with a rotating cast of styles. Great for complex mysteries with many suspects — dependable craft that rewards attention.</p>
+      </div>
+      <div class="pairing-card">
+        <h3>Lucky Envelope Brewing</h3>
+        <p>Bold, inventive, and a little unexpected. Pair with mysteries that subvert expectations — the ones where the twist genuinely surprises.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide">
+    <h2>Pairing Guide</h2>
+    <p>
+      Pairing beer with a mystery game isn't so different from pairing wine with food — it's about matching the mood, complexity, and pacing of the experience.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>Read the Setting</h3>
+          <p>A Victorian drawing room calls for something dark and brooding. A sunny seaside mystery is better served by something light and bright. Let the game's atmosphere guide your first choice.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>Match the Complexity</h3>
+          <p>Long, intricate mysteries with many suspects deserve layered beers — something with depth you discover over time. Short parlor games pair well with simpler, sessionable styles.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>Pace Yourself</h3>
+          <p>A mystery unfolds in acts. Start with lighter beers during the setup and character introductions, then move to richer, stronger styles as tension builds toward the finale.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num"></div>
+        <div class="step-body">
+          <h3>Trust Your Palate</h3>
+          <p>Rules are just starting points. The best pairing is the one that keeps everyone at the table, engaged and enjoying themselves. Experimentation is half the fun.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section id="links">
+    <h2>Explore Further</h2>
+    <p>Friends, collaborators, and fellow enthusiasts we admire.</p>
+
+    <ul class="links-list">
+      <li>
+        <a href="https://cyclingcicerone.com" target="_blank" rel="noopener">cyclingcicerone.com</a>
+        <span class="link-desc">Beer is better with a bike. Also the current home of the Intrigue Brewing blog and the Washington Beer Talk podcast</span>
+      </li>
+      <li>
+        <a href="https://murdermysterymarketplace.com" target="_blank" rel="noopener">murdermysterymarketplace.com</a>
+        <span class="link-desc">Buy and sell your own mystery games, kits, and experiences. Get the perfect mystery to match your beer</span>
+      </li>
+      <li>
+        <a href="https://andrewbieber.com" target="_blank" rel="noopener">andrewbieber.com</a>
+        <span class="link-desc">See some other projects.</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <span>Intrigue Brewing</span> &mdash; Est. 2015 &mdash; Sip. Savor. Solve.</p>
+  </footer>
+
+</body>
+</html>
